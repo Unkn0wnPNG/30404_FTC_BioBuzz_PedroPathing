@@ -65,10 +65,10 @@ public class MainTeleOpTest extends OpMode {
         frontRightMotor.setDirection(DcMotorEx.Direction.FORWARD);
         backLeftMotor.setDirection(DcMotorEx.Direction.FORWARD);
         backRightMotor.setDirection(DcMotorEx.Direction.REVERSE);
-        PIDFCoefficients frontLeft_pidfCoefficients = new PIDFCoefficients(11.7000, 0, 0, 14.0600);
-        PIDFCoefficients frontRight_pidfCoefficients = new PIDFCoefficients(11.7000, 0, 0, 14.0600);
-        PIDFCoefficients backLeft_pidfCoefficients = new PIDFCoefficients(11.7000, 0, 0, 14.0600);
-        PIDFCoefficients backRight_pidfCoefficients = new PIDFCoefficients(11.7000, 0, 0, 14.0600);
+        PIDFCoefficients frontLeft_pidfCoefficients = new PIDFCoefficients(8.1800, 0, 0, 11.4800);
+        PIDFCoefficients frontRight_pidfCoefficients = new PIDFCoefficients(8.1800, 0, 0, 11.6800);
+        PIDFCoefficients backLeft_pidfCoefficients = new PIDFCoefficients(8.1800, 0, 0, 12.0900);
+        PIDFCoefficients backRight_pidfCoefficients = new PIDFCoefficients(8.1800, 0, 0, 11.4800);
         frontLeftMotor.setPIDFCoefficients(DcMotorEx.RunMode.RUN_USING_ENCODER, frontLeft_pidfCoefficients);
         frontRightMotor.setPIDFCoefficients(DcMotorEx.RunMode.RUN_USING_ENCODER, frontRight_pidfCoefficients);
         backLeftMotor.setPIDFCoefficients(DcMotorEx.RunMode.RUN_USING_ENCODER, backLeft_pidfCoefficients);
@@ -84,7 +84,7 @@ public class MainTeleOpTest extends OpMode {
         PIDFCoefficients intake_pidfCoefficients = new PIDFCoefficients(11.7000, 0, 0, 14.0600);
         intakeMotor.setPIDFCoefficients(DcMotorEx.RunMode.RUN_USING_ENCODER, intake_pidfCoefficients);
         // Pollen Outtake
-        pollenFlywheelMotor = hardwareMap.get(DcMotorEx.class, "outtakeMotor");
+        pollenFlywheelMotor = hardwareMap.get(DcMotorEx.class, "pollenMotor");
         pollenFlywheelMotor.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
         pollenFlywheelMotor.setDirection(DcMotorEx.Direction.FORWARD);
         PIDFCoefficients pollen_pidfCoefficients = new PIDFCoefficients(11.7000, 0, 0, 15.1600);
