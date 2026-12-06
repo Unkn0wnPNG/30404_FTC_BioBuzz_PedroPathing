@@ -142,7 +142,7 @@ public class MainTeleOpTest extends OpMode {
             intakeMotorOn = !intakeMotorOn;
         }
         if(gamepad1.bWasPressed()){
-            throughputMotorMotorOn = !throughputMotorOn;
+            throughputMotorOn = !throughputMotorOn;
         }
         if(gamepad2.bWasPressed()){
             pollenMotorOn = !pollenMotorOn;
