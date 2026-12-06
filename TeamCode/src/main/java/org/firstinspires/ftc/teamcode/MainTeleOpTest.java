@@ -35,7 +35,7 @@ public class MainTeleOpTest extends OpMode {
     CRServo throughputServo;
     
     //Global Variables
-    public double pollenMotorVelocity = 1700.0;
+    public double pollenMotorVelocity = 1400.0;
     public double nectarMotorVelocity = 2000.0;
     public double intakeMotorVelocity = 2500.0;
     public double throughputVelocity = 500.0;
@@ -83,7 +83,7 @@ public class MainTeleOpTest extends OpMode {
         // Intake
         intakeMotor = hardwareMap.get(DcMotorEx.class, "intakeMotor");
         intakeMotor.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
-        intakeMotor.setDirection(DcMotorEx.Direction.REVERSE);
+        intakeMotor.setDirection(DcMotorEx.Direction.FORWARD);
         PIDFCoefficients intake_pidfCoefficients = new PIDFCoefficients(11.7000, 0, 0, 14.0600);
         intakeMotor.setPIDFCoefficients(DcMotorEx.RunMode.RUN_USING_ENCODER, intake_pidfCoefficients);
         // Pollen Outtake
