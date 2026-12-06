@@ -101,7 +101,7 @@ public class MainTeleOpTest extends OpMode {
         // Throughput Motor
         throughputMotor= hardwareMap.get(DcMotorEx.class, "throughputMotor");
         throughputMotor.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
-        throughputMotor.setDirection(DcMotorEx.Direction.FORWARD);
+        throughputMotor.setDirection(DcMotorEx.Direction.REVERSE);
         PIDFCoefficients throughput_pidfCoefficients = new PIDFCoefficients(11.7000, 0, 0, 15.1600);
         throughputMotor.setPIDFCoefficients(DcMotorEx.RunMode.RUN_USING_ENCODER, throughput_pidfCoefficients);
         // Servo
