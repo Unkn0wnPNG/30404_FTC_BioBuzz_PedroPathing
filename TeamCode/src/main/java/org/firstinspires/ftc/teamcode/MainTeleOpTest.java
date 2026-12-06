@@ -28,6 +28,7 @@ public class MainTeleOpTest extends OpMode {
     DcMotorEx backLeftMotor;
     DcMotorEx backRightMotor;
     DcMotorEx intakeMotor;
+    DcMotorEx throughputMotor;
     DcMotorEx pollenFlywheelMotor;
     DcMotorEx nectarFlywheelMotor;
     Servo pollenServo;
@@ -37,6 +38,7 @@ public class MainTeleOpTest extends OpMode {
     public double pollenMotorVelocity = 1700.0;
     public double nectarMotorVelocity = 2000.0;
     public double intakeMotorVelocity = 2500.0;
+    public double throughputVelocity = 500.0;
     public double driveMaxVelocity = 2240.0;  // make this slower for outreaches
     public double pollenServoTop = 0.2;
     public double pollenServoBottom = 0.96;    
@@ -44,6 +46,7 @@ public class MainTeleOpTest extends OpMode {
     boolean pollenMotorOn = false;
     boolean nectarMotorOn = false;
     boolean intakeMotorOn = false;
+    boolean throughputMotorOn = false;
     
     boolean pollenServoPosition = false;
 
@@ -95,6 +98,12 @@ public class MainTeleOpTest extends OpMode {
         // nectarFlywheelMotor.setDirection(DcMotorEx.Direction.FORWARD);
         // PIDFCoefficients nectar_pidfCoefficients = new PIDFCoefficients(11.7000, 0, 0, 15.1600);
         // nectarFlywheelMotor.setPIDFCoefficients(DcMotorEx.RunMode.RUN_USING_ENCODER, nectar_pidfCoefficients);
+        // Throughput Motor
+        throughputMotor= hardwareMap.get(DcMotorEx.class, "throughputMotor");
+        throughputMotor.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
+        throughputMotor.setDirection(DcMotorEx.Direction.FORWARD);
+        PIDFCoefficients throughput_pidfCoefficients = new PIDFCoefficients(11.7000, 0, 0, 15.1600);
+        throughputMotor.setPIDFCoefficients(DcMotorEx.RunMode.RUN_USING_ENCODER, throughput_pidfCoefficients);
         // Servo
         pollenServo = hardwareMap.get(Servo.class, "pollenServo");
         throughputServo = hardwareMap.get(CRServo.class, "throughputServo");
@@ -132,6 +141,9 @@ public class MainTeleOpTest extends OpMode {
         if(gamepad1.yWasPressed()){
             intakeMotorOn = !intakeMotorOn;
         }
+        if(gamepad1.bWasPressed()){
+            throughputMotorMotorOn = !throughputMotorOn;
+        }
         if(gamepad2.bWasPressed()){
             pollenMotorOn = !pollenMotorOn;
         }
@@ -154,6 +166,7 @@ public class MainTeleOpTest extends OpMode {
         intake(intakeMotorOn, intakeMotorVelocity);
         pollenOuttake(pollenMotorOn, pollenMotorVelocity);
         // nectarOuttake(nectarMotorOn, nectarMotorVelocity);
+        throughput(throughputMotorOn, throughputVelocity);
         
         telemetry.addData("pollenMotorVelocity dpad up/down: ", pollenMotorVelocity);
         telemetry.addData("nectarMotorVelocity: ", nectarMotorVelocity);
@@ -248,6 +261,15 @@ public class MainTeleOpTest extends OpMode {
         
     // }
     
+    public void throughput(boolean on, double velocity){
+        if (on){
+            throughputMotor.setVelocity(velocity);
+        }
+        else{
+            throughputMotor.setVelocity(0);
+        }
+    }
+
     public void pollenServo(boolean position){
         pollenServoPosition = !pollenServoPosition;
         if(position){
