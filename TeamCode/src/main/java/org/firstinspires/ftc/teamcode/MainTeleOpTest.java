@@ -89,7 +89,7 @@ public class MainTeleOpTest extends OpMode {
         // Pollen Outtake
         pollenFlywheelMotor = hardwareMap.get(DcMotorEx.class, "pollenMotor");
         pollenFlywheelMotor.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
-        pollenFlywheelMotor.setDirection(DcMotorEx.Direction.FORWARD);
+        pollenFlywheelMotor.setDirection(DcMotorEx.Direction.REVERSE);
         PIDFCoefficients pollen_pidfCoefficients = new PIDFCoefficients(11.7000, 0, 0, 15.1600);
         pollenFlywheelMotor.setPIDFCoefficients(DcMotorEx.RunMode.RUN_USING_ENCODER, pollen_pidfCoefficients);
         // Nectar Outtake
