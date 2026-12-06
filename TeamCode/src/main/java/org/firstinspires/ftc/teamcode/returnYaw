@@ -1,0 +1,60 @@
+
+package org.firstinspires.ftc.teamcode;
+
+import android.util.Size;
+
+import com.qualcomm.robotcore.hardware.HardwareMap;
+import com.qualcomm.robotcore.util.ElapsedTime;
+
+import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
+import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
+import org.firstinspires.ftc.robotcore.external.hardware.camera.WebcamName;
+
+import org.firstinspires.ftc.vision.VisionPortal;
+import org.firstinspires.ftc.vision.apriltag.AprilTagProcessor;
+import org.firstinspires.ftc.vision.apriltag.AprilTagDetection;
+
+import java.util.List;
+
+public class returnYaw {
+
+    private AprilTagProcessor aprilTag;
+    private VisionPortal visionPortal;
+
+    // Initialize camera and AprilTag detection
+    public returnYaw(HardwareMap hardwareMap) {
+
+        aprilTag = new AprilTagProcessor.Builder()
+                .setDrawAxes(true)
+                .setDrawTagID(true)
+                .setDrawTagOutline(true)
+                .setDrawCubeProjection(true)
+                .setOutputUnits(DistanceUnit.CM, AngleUnit.DEGREES)
+                .build();
+
+        visionPortal = new VisionPortal.Builder()
+                .setCamera(hardwareMap.get(WebcamName.class, "logitec"))
+                .setCameraResolution(new Size(640, 480))
+                .addProcessor(aprilTag)
+                .build();
+    }
+
+    // Returns AprilTag yaw in degrees
+    public double getYaw() {
+
+        List<AprilTagDetection> detections = aprilTag.getDetections();
+
+        if (detections != null && !detections.isEmpty()) {
+            return detections.get(0).ftcPose.yaw;
+        }
+
+        return 0.0;
+    }
+
+    // Close camera when finished
+    public void stop() {
+        if (visionPortal != null) {
+            visionPortal.close();
+        }
+    }
+}
