@@ -1,4 +1,3 @@
-
 package org.firstinspires.ftc.teamcode;
 
 import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
@@ -42,7 +41,6 @@ public class AprilTagYawAlign extends OpMode {
     // Alignment state
     boolean alignmentActive = false;
 
-
     @Override
     public void init() {
 
@@ -66,16 +64,16 @@ public class AprilTagYawAlign extends OpMode {
 
         // PIDF coefficients
         PIDFCoefficients frontLeftPIDF =
-                new PIDFCoefficients(8.1800, 0, 0, 11.4800);
+                new PIDFCoefficients(8.18, 0, 0, 11.48);
 
         PIDFCoefficients frontRightPIDF =
-                new PIDFCoefficients(8.1800, 0, 0, 11.6800);
+                new PIDFCoefficients(8.18, 0, 0, 11.68);
 
         PIDFCoefficients backLeftPIDF =
-                new PIDFCoefficients(8.1800, 0, 0, 12.0900);
+                new PIDFCoefficients(8.18, 0, 0, 12.09);
 
         PIDFCoefficients backRightPIDF =
-                new PIDFCoefficients(8.1800, 0, 0, 11.4800);
+                new PIDFCoefficients(8.18, 0, 0, 11.48);
 
         frontLeftMotor.setPIDFCoefficients(
                 DcMotor.RunMode.RUN_USING_ENCODER, frontLeftPIDF);
@@ -205,9 +203,7 @@ public class AprilTagYawAlign extends OpMode {
     private void driveFieldRelative(double forward, double right, double rotate) {
 
         double theta = Math.atan2(forward, right);
-
         double r = Math.hypot(right, forward);
-
         theta = AngleUnit.normalizeRadians(
                 theta - imu.getRobotYawPitchRollAngles()
                         .getYaw(AngleUnit.RADIANS));
