@@ -48,9 +48,9 @@ public class returnYaw {
 
         if (detections != null && !detections.isEmpty()) {
             return detections.get(0).ftcPose.yaw;
+        } else {
+            return 0.0;
         }
-
-        return 0.0;
     }
 
     public double getName() {
@@ -59,9 +59,9 @@ public class returnYaw {
 
         if (detections != null && !detections.isEmpty()) {
             return detections.get(0).ftcPose.;
+        } else {
+            return 0.0;
         }
-
-        return 0.0;
     }
 
     // Close camera when finished
