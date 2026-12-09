@@ -53,6 +53,17 @@ public class returnYaw {
         return 0.0;
     }
 
+    public double getName() {
+
+        List<AprilTagDetection> detections = aprilTag.getDetections();
+
+        if (detections != null && !detections.isEmpty()) {
+            return detections.get(0).ftcPose.;
+        }
+
+        return 0.0;
+    }
+
     // Close camera when finished
     public void stop() {
         if (visionPortal != null) {
