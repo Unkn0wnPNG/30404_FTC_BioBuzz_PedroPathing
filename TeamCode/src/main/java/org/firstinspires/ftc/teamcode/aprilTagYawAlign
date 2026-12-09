@@ -141,8 +141,10 @@ public class AprilTagYawAlign extends OpMode {
 
             // Get current AprilTag yaw
             double yaw = tagYaw.getYaw();
+            String name = tagYaw.getName();
 
             telemetry.addData("AprilTag Yaw", yaw);
+            telemetry.addData("AprilTag Cluster Name", name);
 
 
             // Check whether a valid AprilTag is detected
