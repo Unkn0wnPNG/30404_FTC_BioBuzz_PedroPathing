@@ -154,7 +154,7 @@ public class simpleAutonomousDhvanit extends LinearOpMode {
         double trackWidthMm = 392.0;
         double wheelBaseMm  = 302.0;
         // CORRECT mecanum turn radius
-        double turnRadiusMm = (trackWidthMm + wheelBaseMm) / 2.0 * 1.15;
+        double turnRadiusMm = (trackWidthMm + wheelBaseMm) / 2.0 * 1.15; //This is the friction Coefficient for the the turn's accuracy.
         double wheelCircumference = 2 * Math.PI * wheelRadiusMm;
         double arcLength = radians * turnRadiusMm;
         int ticks_to_turn = (int)((arcLength / wheelCircumference) * CPR);
