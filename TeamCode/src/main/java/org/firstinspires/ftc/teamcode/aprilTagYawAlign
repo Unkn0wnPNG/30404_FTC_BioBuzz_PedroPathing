@@ -125,19 +125,10 @@ public class aprilTagYawAlign extends OpMode {
         
         tagYaw.getNames();
 
-        // Start alignment when X is pressed
+        // Start alignment when X is pressed and turned off when it is
         if (gamepad1.xWasPressed()) {
-
-            alignmentActive = true;
+            alignmentActive = !alignmentActive;
         }
-
-        // Cancel alignment when B is pressed
-        if (gamepad1.bWasPressed()) {
-
-            alignmentActive = false;
-            stopDrive();
-        }
-
 
         if (alignmentActive) {
 
