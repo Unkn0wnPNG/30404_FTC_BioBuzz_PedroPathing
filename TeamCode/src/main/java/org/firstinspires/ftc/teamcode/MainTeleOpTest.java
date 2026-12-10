@@ -136,7 +136,7 @@ public class MainTeleOpTest extends OpMode {
             pollenServo(pollenServoPosition);
         }
         if(gamepad1.xWasPressed()){
-            imu.resetYaw();
+            intakeMotorVelocity = -intakeMotorVelocity;
         }
         if(gamepad1.yWasPressed()){
             intakeMotorOn = !intakeMotorOn;
@@ -146,6 +146,9 @@ public class MainTeleOpTest extends OpMode {
         }
         if(gamepad2.bWasPressed()){
             pollenMotorOn = !pollenMotorOn;
+        }
+        if(gamepad2.xWasPressed()){
+            imu.resetYaw();
         }
         if(gamepad2.dpadUpWasPressed()){
             pollenMotorVelocity += 10;
