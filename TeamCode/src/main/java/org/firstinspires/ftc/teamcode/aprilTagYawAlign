@@ -14,7 +14,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 
 @TeleOp(name = "AprilTag Yaw Align", group = "Robot")
 
-public class AprilTagYawAlign extends OpMode {
+public class aprilTagYawAlign extends OpMode {
 
     // Drive motors
     DcMotorEx frontLeftMotor;
@@ -112,7 +112,7 @@ public class AprilTagYawAlign extends OpMode {
 
 
         // Initialize AprilTag detection
-        tagYaw = new returnYaw(hardwareMap);
+        tagYaw = new returnYaw(hardwareMap, telemetry);
 
         telemetry.addLine("AprilTag Yaw Alignment Initialized");
         telemetry.addLine("Press X to begin alignment");
@@ -122,6 +122,8 @@ public class AprilTagYawAlign extends OpMode {
 
     @Override
     public void loop() {
+        
+        tagYaw.getNames();
 
         // Start alignment when X is pressed
         if (gamepad1.xWasPressed()) {
@@ -141,10 +143,8 @@ public class AprilTagYawAlign extends OpMode {
 
             // Get current AprilTag yaw
             double yaw = tagYaw.getYaw();
-            String name = tagYaw.getName();
-
+            
             telemetry.addData("AprilTag Yaw", yaw);
-            telemetry.addData("AprilTag Cluster Name", name);
 
 
             // Check whether a valid AprilTag is detected
@@ -256,16 +256,5 @@ public class AprilTagYawAlign extends OpMode {
     private void stopDrive() {
 
         drive(0, 0, 0);
-    }
-
-
-    @Override
-    public void stop() {
-
-        stopDrive();
-
-        if (tagYaw != null) {
-            tagYaw.stop();
-        }
     }
 }
