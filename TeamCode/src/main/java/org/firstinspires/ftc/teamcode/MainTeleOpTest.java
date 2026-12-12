@@ -38,7 +38,7 @@ public class MainTeleOpTest extends OpMode {
     public double pollenMotorVelocity = 1400.0;
     public double nectarMotorVelocity = 2000.0;
     public double intakeMotorVelocity = 2500.0;
-    public double throughputVelocity = 500.0;
+    public double throughputVelocity = 1500.0;
     public double driveMaxVelocity = 2240.0;  // make this slower for outreaches
     public double pollenServoTop = 0.2;
     public double pollenServoBottom = 0.96;    
@@ -164,7 +164,7 @@ public class MainTeleOpTest extends OpMode {
         }
         // If you press the left bumper, you get a drive from the point of view of the robot
         // (much like driving an RC vehicle)
-        driveFieldRelative(-gamepad1.left_stick_y, gamepad1.left_stick_x, gamepad1.right_stick_x);
+        driveFieldRelative(gamepad1.left_stick_y, -gamepad1.left_stick_x, -gamepad1.right_stick_x);
         
         intake(intakeMotorOn, intakeMotorVelocity);
         pollenOuttake(pollenMotorOn, pollenMotorVelocity);
