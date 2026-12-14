@@ -39,8 +39,7 @@ import com.qualcomm.robotcore.util.ElapsedTime;
  * added to the Driver Station.
  */
 // Example of a simple OpMode that shows how to use the AprilTagDetectionPipeline to detect AprilTags
-@Autonomous
-
+@Autonomous(name = "aprilTagTestDhvanit", group = "Robot")
 public class aprilTagTestDhvanit extends OpMode {
     aprilTagClass aprilTagClass = new aprilTagClass();
     
