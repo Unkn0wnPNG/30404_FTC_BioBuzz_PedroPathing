@@ -20,8 +20,8 @@ import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 /*
 This program can drive the meccanum chassis and run intake, outake and pollen pusher.
 */
-@TeleOp(name = "MainTeleOpTest", group = "Robot")
-public class MainTeleOpTest extends OpMode {
+@TeleOp(name = "MainTeleOp", group = "Robot")
+public class MainTeleOp extends OpMode {
     // This declares the four motors needed
     DcMotorEx frontLeftMotor;
     DcMotorEx frontRightMotor;
@@ -35,7 +35,7 @@ public class MainTeleOpTest extends OpMode {
     CRServo throughputServo;
     
     //Global Variables
-    public double pollenMotorVelocity = 1400.0;
+    public double pollenMotorVelocity = 1300.0;
     public double nectarMotorVelocity = 2000.0;
     public double intakeMotorVelocity = 2500.0;
     public double throughputVelocity = 1500.0;
