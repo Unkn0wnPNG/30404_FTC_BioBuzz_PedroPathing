@@ -39,14 +39,26 @@ public class AutoPathTest extends LinearOpMode {
     public Command autoRoutine() {
         return sequential(
             follow(follower, path1()),
-            // Fire
+            run(() -> {
+                // Fire
+            }),
+            waitSeconds(2.0),
             follow(follower, path2()),
-            // Lower pollen pusher, turn on intake
+            run(() -> {
+                // Lower pollen pusher, turn on intake
+            }),
+            waitSeconds(1.0),
             follow(follower, path3()),
             follow(follower, path4()),
-            // Raise pollen pusher, turn off intake, turn on outtake
-            follow(follower, path5())
-            // Turn on intake and throughput
+            run(() -> {
+                // Raise pollen pusher, turn off intake, turn on outtake
+            }),
+            waitSeconds(1.0),
+            follow(follower, path5()),
+            run(() -> {
+                // Turn on intake and throughput
+            }),
+            waitSeconds(2.0)
         );
     }
 
