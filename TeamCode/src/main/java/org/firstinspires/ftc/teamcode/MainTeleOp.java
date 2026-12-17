@@ -2,7 +2,7 @@
 This is 30404's Autonomous Teleop Code
 */
 package org.firstinspires.ftc.teamcode;
-
+// Normal imports for FTC
 import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
 import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
@@ -17,7 +17,7 @@ import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 import com.qualcomm.robotcore.hardware.Servo;
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
-
+// Pedro Pathing imports
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 import com.pedropathing.api.Paths;
 import com.pedropathing.api.PoseFactory;
@@ -65,6 +65,10 @@ public class MainTeleOp extends OpMode {
 
     // This declares the IMU needed to get the current direction the robot is facing
     IMU imu;
+
+    private Follower follower;
+
+    private final PoseFactory poseFactory = PoseFactory.degrees();
 
     @Override
     public void init() {
