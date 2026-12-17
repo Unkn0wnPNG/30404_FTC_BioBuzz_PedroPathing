@@ -29,8 +29,8 @@ public class AutoPathTest extends LinearOpMode {
     private final Pose path1 = poseFactory.of(61.6035, 13.9344, 95);
     private final Pose point2Start = poseFactory.of(61.6035, 13.9344, 95);
     private final Pose point2 = poseFactory.of(22.6969, 46.582, 180);
-    private final Pose point3 = poseFactory.of(12.2325, 46.58, -179.9893);
-    private final Pose point4Start = poseFactory.of(12.2325, 46.58, 180);
+    private final Pose point3 = poseFactory.of(13.2325, 46.58, -179.9893);
+    private final Pose point4Start = poseFactory.of(13.2325, 46.58, 180);
     private final Pose point4 = poseFactory.of(30.8061, 39.9531, 180);
     private final Pose point5Start = poseFactory.of(30.8061, 39.9531, 180);
     private final Pose point5 = poseFactory.of(61.0945, 14.3221, 95);
